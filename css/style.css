@@ -1,0 +1,1101 @@
+/* ==========================================================
+   PORTAL CORPORATIVO LOJA TCCC
+   Autor: ChatGPT + Fernando
+========================================================== */
+
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:#fff;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+
+/* ==========================================================
+   FUNDO
+========================================================== */
+
+#background{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:url("../img/terminal-dia.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    transition:1.5s;
+
+    z-index:-3;
+
+}
+
+#overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            rgba(5,25,45,.55),
+            rgba(5,25,45,.70)
+        );
+
+    backdrop-filter:blur(3px);
+
+    z-index:-2;
+
+}
+
+
+/* ==========================================================
+   CONTAINER
+========================================================== */
+
+.container{
+
+    width:95%;
+
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:30px;
+
+}
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px 35px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.20);
+
+    margin-bottom:35px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.20);
+
+}
+
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.logo i{
+
+    font-size:45px;
+
+    color:#ffffff;
+
+}
+
+.logo h1{
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+.logo p{
+
+    font-size:15px;
+
+    opacity:.85;
+
+}
+
+
+/* ==========================================================
+   RELÓGIO
+========================================================== */
+
+.info{
+
+    text-align:right;
+
+}
+
+#saudacao{
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+#relogio{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    margin-top:5px;
+
+}
+
+#data{
+
+    margin-top:5px;
+
+    opacity:.85;
+
+}
+
+
+/* ==========================================================
+   PESQUISA
+========================================================== */
+
+.busca{
+
+    margin-bottom:40px;
+
+}
+
+.campo-pesquisa{
+
+    position:relative;
+
+}
+
+.busca input{
+
+    width:100%;
+
+    padding:18px 55px 18px 22px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    font-size:17px;
+
+    font-family:Poppins;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.20);
+
+    transition:.30s;
+
+}
+
+.busca input:focus{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 15px 40px rgba(0,0,0,.30);
+
+}
+
+
+/* ==========================================================
+   BOTÃO X DA PESQUISA
+========================================================== */
+
+#limparPesquisa{
+
+    position:absolute;
+
+    right:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:22px;
+
+    color:#999;
+
+    cursor:pointer;
+
+    display:none;
+
+    transition:.2s;
+
+    z-index:5;
+
+}
+
+#limparPesquisa:hover{
+
+    color:#d32f2f;
+
+    transform:translateY(-50%) scale(1.15);
+
+}
+
+
+/* ==========================================================
+   TÍTULOS
+========================================================== */
+
+.titulo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:35px;
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+    font-weight:600;
+
+}
+
+.titulo i{
+
+    color:#FFD54F;
+
+}
+
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(
+        auto-fill,
+        minmax(260px,1fr)
+    );
+
+    gap:25px;
+
+    margin-bottom:40px;
+
+}
+
+.card{
+
+    background:#fafafa;
+
+    color:#2c3e50;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    cursor:pointer;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+    min-height:180px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    border:1px solid rgba(255,255,255,.25);
+
+}
+
+
+/* ==========================================================
+   BARRA SUPERIOR DOS CARDS
+========================================================== */
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:#005aa9;
+
+}
+
+
+/* ==========================================================
+   HOVER DOS CARDS
+========================================================== */
+
+.card:hover{
+
+    transform:translateY(-10px) scale(1.02);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35);
+
+}
+
+
+/* ==========================================================
+   ÍCONE DOS CARDS
+========================================================== */
+
+.card i{
+
+    font-size:42px;
+
+    color:#005aa9;
+
+    margin-bottom:18px;
+
+}
+
+
+/* ==========================================================
+   TÍTULO DOS CARDS
+========================================================== */
+
+.card h2{
+
+    font-size:20px;
+
+    margin-bottom:10px;
+
+    color:#1f2937;
+
+}
+
+
+/* ==========================================================
+   TEXTO DOS CARDS
+========================================================== */
+
+.card span{
+
+    color:#005aa9;
+
+    font-weight:600;
+
+    margin-top:15px;
+
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer{
+
+    text-align:center;
+
+    margin-top:50px;
+
+    padding:20px;
+
+    color:#fff;
+
+    opacity:.85;
+
+    font-size:14px;
+
+}
+
+footer span{
+
+    display:block;
+
+    margin-top:6px;
+
+    font-size:12px;
+
+}
+
+
+/* ==========================================================
+   ANIMAÇÃO DOS CARDS
+========================================================== */
+
+.card{
+
+    animation:aparecer .6s ease;
+
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   BOTÃO TEMA DIA / NOITE
+========================================================== */
+
+.botao-tema{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    width:48px;
+
+    height:48px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    border-radius:50%;
+
+    background:rgba(20,30,40,.55);
+
+    backdrop-filter:blur(8px);
+
+    -webkit-backdrop-filter:blur(8px);
+
+    color:#ffffff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    z-index:9999;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.25);
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+/* ==========================================================
+   HOVER DO BOTÃO TEMA
+========================================================== */
+
+.botao-tema:hover{
+
+    background:rgba(255,255,255,.25);
+
+    transform:scale(1.10);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.35);
+
+}
+
+
+/* ==========================================================
+   TEMA ESCURO
+========================================================== */
+
+body.tema-escuro{
+
+    color:#eeeeee;
+
+}
+
+
+/* ==========================================================
+   FUNDO NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro #overlay{
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.68),
+            rgba(0,0,0,.82)
+        );
+
+}
+
+
+/* ==========================================================
+   HEADER NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro header{
+
+    background:rgba(10,15,22,.72);
+
+    border-color:rgba(255,255,255,.12);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.45);
+
+}
+
+
+/* ==========================================================
+   PESQUISA NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro .busca input{
+
+    background:#20252b;
+
+    color:#ffffff;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.40);
+
+}
+
+
+/* ==========================================================
+   PLACEHOLDER NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro .busca input::placeholder{
+
+    color:#aeb4ba;
+
+}
+
+
+/* ==========================================================
+   CARDS NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro .card{
+
+    background:#20252b;
+
+    color:#eeeeee;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.45);
+
+}
+
+
+/* ==========================================================
+   TÍTULO DOS CARDS NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro .card h2{
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   TÍTULOS DAS SEÇÕES NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro .titulo{
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   FOOTER NO TEMA ESCURO
+========================================================== */
+
+body.tema-escuro footer{
+
+    color:#d5d5d5;
+
+}
+
+
+/* ==========================================================
+   BOTÃO TEMA NO MODO ESCURO
+========================================================== */
+
+body.tema-escuro .botao-tema{
+
+    background:rgba(20,20,20,.70);
+
+    color:#FFD54F;
+
+}
+
+
+/* ==========================================================
+   HOVER DO BOTÃO NO MODO ESCURO
+========================================================== */
+
+body.tema-escuro .botao-tema:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+
+/* ==========================================================
+   TRANSIÇÃO DO TEMA
+========================================================== */
+
+body,
+header,
+.card,
+.busca input,
+.botao-tema{
+
+    transition:
+        background-color .4s ease,
+        color .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVO
+========================================================== */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:20px;
+
+    }
+
+    .info{
+
+        text-align:center;
+
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVO - CELULAR
+========================================================== */
+
+@media(max-width:650px){
+
+    .container{
+
+        padding:15px;
+
+    }
+
+    .logo{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .logo h1{
+
+        font-size:26px;
+
+    }
+
+    #relogio{
+
+        font-size:28px;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card{
+
+        min-height:160px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVO - BOTÃO TEMA
+========================================================== */
+
+@media(max-width:600px){
+
+    .botao-tema{
+
+        top:12px;
+
+        right:12px;
+
+        width:42px;
+
+        height:42px;
+
+        font-size:18px;
+
+    }
+
+}
+/* ==========================================================
+   CORES INDIVIDUAIS DOS SISTEMAS
+========================================================== */
+
+
+/* VENDAS BIPAY - VERDE */
+
+.card-bipay i{
+    color:#16a34a;
+}
+
+.card-bipay::before{
+    background:#16a34a;
+}
+
+.card-bipay span{
+    color:#16a34a;
+}
+
+
+/* CADASTRO BIPAY - AZUL */
+
+.card-cadastro-bipay i{
+    color:#2563eb;
+}
+
+.card-cadastro-bipay::before{
+    background:#2563eb;
+}
+
+.card-cadastro-bipay span{
+    color:#2563eb;
+}
+
+
+/* CALCULADORA - ROXO */
+
+.card-calculadora i{
+    color:#7c3aed;
+}
+
+.card-calculadora::before{
+    background:#7c3aed;
+}
+
+.card-calculadora span{
+    color:#7c3aed;
+}
+
+
+/* ESCALA TRABALHO - LARANJA */
+
+.card-escala-trabalho i{
+    color:#f97316;
+}
+
+.card-escala-trabalho::before{
+    background:#f97316;
+}
+
+.card-escala-trabalho span{
+    color:#f97316;
+}
+
+
+/* IDOSO E PCD - VERMELHO */
+
+.card-idoso i{
+    color:#dc2626;
+}
+
+.card-idoso::before{
+    background:#dc2626;
+}
+
+.card-idoso span{
+    color:#dc2626;
+}
+
+
+/* ESTUDANTE 50% - VERDE */
+
+.card-estudante i{
+    color:#16a34a;
+}
+
+.card-estudante::before{
+    background:#16a34a;
+}
+
+.card-estudante span{
+    color:#16a34a;
+}
+
+
+/* CONTROLE 2ª VIA - PRATA */
+
+.card-segunda-via i{
+    color:#64748b;
+}
+
+.card-segunda-via::before{
+    background:#94a3b8;
+}
+
+.card-segunda-via span{
+    color:#64748b;
+}
+
+
+/* PEDIDO NOTA FISCAL - LARANJA */
+
+.card-nota-fiscal i{
+    color:#ea580c;
+}
+
+.card-nota-fiscal::before{
+    background:#ea580c;
+}
+
+.card-nota-fiscal span{
+    color:#ea580c;
+}
+
+
+/* ONBOARD LOJA - AZUL */
+
+.card-onboard-loja i{
+    color:#0284c7;
+}
+
+.card-onboard-loja::before{
+    background:#0284c7;
+}
+
+.card-onboard-loja span{
+    color:#0284c7;
+}
+
+
+/* INFORMATIVOS - DOURADO */
+
+.card-informativos i{
+    color:#d97706;
+}
+
+.card-informativos::before{
+    background:#d97706;
+}
+
+.card-informativos span{
+    color:#d97706;
+}
+
+
+/* CONSULTA CPF - AZUL */
+
+.card-cpf i{
+    color:#2563eb;
+}
+
+.card-cpf::before{
+    background:#2563eb;
+}
+
+.card-cpf span{
+    color:#2563eb;
+}
+
+
+/* PREFEITURA ESTUDANTE - VERDE */
+
+.card-prefeitura i{
+    color:#15803d;
+}
+
+.card-prefeitura::before{
+    background:#15803d;
+}
+
+.card-prefeitura span{
+    color:#15803d;
+}
+
+
+/* FECHAMENTO CAIXAS - LARANJA */
+
+.card-fechamento i{
+    color:#f97316;
+}
+
+.card-fechamento::before{
+    background:#f97316;
+}
+
+.card-fechamento span{
+    color:#f97316;
+}
+
+
+/* ONBOARD GARAGEM - AZUL PETRÓLEO */
+
+.card-onboard-garagem i{
+    color:#0f766e;
+}
+
+.card-onboard-garagem::before{
+    background:#0f766e;
+}
+
+.card-onboard-garagem span{
+    color:#0f766e;
+}
+
+
+/* ESCALA INTERNA - ROXO */
+
+.card-escala-interna i{
+    color:#9333ea;
+}
+
+.card-escala-interna::before{
+    background:#9333ea;
+}
+
+.card-escala-interna span{
+    color:#9333ea;
+}
+
+
+/* EMAIL - AZUL */
+
+.card-email i{
+    color:#0284c7;
+}
+
+.card-email::before{
+    background:#0284c7;
+}
+
+.card-email span{
+    color:#0284c7;
+}
+
+
+/* SOBRAS DE CAIXA - DOURADO */
+
+.card-sobras i{
+    color:#ca8a04;
+}
+
+.card-sobras::before{
+    background:#ca8a04;
+}
+
+.card-sobras span{
+    color:#ca8a04;
+}
+/* ==========================================================
+   ASSINATURA CHATGPT
+========================================================== */
+
+footer a{
+    color:#f97316;
+    text-decoration:none;
+    font-weight:600;
+}
+
+footer a:hover{
+    color:#fb923c;
+    text-decoration:underline;
+}

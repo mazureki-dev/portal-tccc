@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portal Corporativo Loja TCCC</title>
+
+    <link rel="icon" href="img/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Fundo -->
+    <div id="background"></div>
+    <div id="overlay"></div>
+
+    <!-- Botão Tema Claro / Escuro -->
+    <button
+        id="botaoTema"
+        class="botao-tema"
+        type="button"
+        title="Alternar tema">
+
+        <i class="fa-solid fa-moon"></i>
+
+    </button>
+
+    <div class="container">
+
+        <!-- ===================================================== -->
+        <!-- CABEÇALHO -->
+        <!-- ===================================================== -->
+
+        <header>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-bus"></i>
+
+                <div>
+
+                    <h1>Transporte Coletivo Cidade Canção</h1>
+
+                    <p>Portal Corporativo TCCC</p>
+
+                </div>
+
+            </div>
+
+            <div class="info">
+
+    		<div id="saudacao"></div>
+
+    		<div id="relogio">00:00:00</div>
+		
+    		<div id="data"></div>
+
+</div>
+
+        </header>
+
+        <!-- ===================================================== -->
+        <!-- PESQUISA -->
+        <!-- ===================================================== -->
+
+        <section class="busca">
+
+    <div class="campo-pesquisa">
+
+        <input
+            type="text"
+            id="pesquisa"
+            placeholder="🔍 Pesquisar sistema...">
+
+        <i class="fa-solid fa-circle-xmark" id="limparPesquisa"></i>
+
+    </div>
+
+</section>
+
+        <main>
+
+            <!-- ===================================================== -->
+            <!-- CONTROLE LOJA -->
+            <!-- ===================================================== -->
+
+            <h2 class="titulo">
+
+                <i class="fa-solid fa-store"></i>
+
+                Controle Loja
+
+            </h2>
+
+            <div class="cards">
+
+                <div class="card card-bipay"
+                     data-nome="Vendas Bipay"
+                     onclick="abrir('https://vendasonboard.netlify.app/#/homePage')">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                    <h2>Vendas Bipay</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-cadastro-bipay"
+     			data-nome="Cadastro Bipay"
+   			onclick="abrir('https://maringa.bilhetagemdigital.com.br/login')">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <h2>Cadastro Bipay</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-calculadora"
+     			data-nome="Calculadora de Passe"
+     			onclick="abrir('https://mazureki-dev.github.io/calculadora-precos/')">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                    <h2>Calculadora de Passe</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-escala-trabalho"
+    	 	     data-nome="Escala Trabalho"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1135FnJmeOf07pzw-rG1WUg-0vEApYM_Olt6ALSC-c-o/edit?gid=0#gid=0')">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <h2>Escala Trabalho</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-idoso"
+   		  data-nome="Idoso e PCD"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/15oJCyIB_M58pGM7wA6hJvLyPwi3cAhjn8NN87TELF0U/edit?gid=0#gid=0')">
+
+                    <i class="fa-solid fa-wheelchair"></i>
+
+                    <h2>Idoso e PCD</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-estudante"
+     		     data-nome="Estudante e Professor 50%"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/12ozZfDFcQFzHyN1EyPqWjnK5JKer30cvF7PS9-4zTEQ/edit?gid=1806791925#gid=1806791925')">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    <h2>Estudante 50%</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-segunda-via"
+                     data-nome="Controle 2ª Via"
+                     onclick="abrir('https://splashy-bucket.metabaseapp.com/public/question/1cb7b845-67e5-43a0-ad69-dbf3150d0b4d?DataInicio=2026-08-01&DataFim=2026-08-01&PontoDeVenda=&Produto=2%C2%BAVIA%20de%20Cart%C3%A3o%20(Isento)')">
+
+                    <i class="fa-solid fa-copy"></i>
+
+                    <h2>Controle 2ª Via</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-nota-fiscal"
+                     data-nome="Pedido Nota Fiscal"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1aGLIS4-XXicP8EiVU80vWtXo1SLL7tbBXPu6kxRq7VY/edit?gid=0#gid=0')">
+
+                    <i class="fa-solid fa-file-invoice"></i>
+
+                    <h2>Pedido Nota Fiscal</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-onboard-loja"
+    			 data-nome="Reclamação Saldo Onboad"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1Xfd2uVuSX6Hd1QMrlhB3ahgmJzbSgMcvG7k-ESzPGuU/edit?gid=1506384419#gid=1506384419')">
+
+                    <i class="fa-solid fa-bus"></i>
+
+                    <h2>Reclamação Saldo Onboard</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-informativos"
+                     data-nome="Informativos"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1bxMsW-VVMS4MLPcs-dKKcM-HpgJ0VskTpGO1hVdG5tc/edit?gid=1232507931#gid=1232507931')">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                    <h2>Informativos</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-cpf"
+                     data-nome="Consulta CPF"
+                     onclick="abrir('https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp')">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h2>Consulta CPF</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-prefeitura"
+                     data-nome="Prefeitura Estudante"
+                     onclick="abrir('https://sisweb.maringa.pr.gov.br/PasseEstudante/')">
+
+                    <i class="fa-solid fa-building-columns"></i>
+
+                    <h2>Prefeitura Estudante</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+            </div>
+            <!-- ===================================================== -->
+            <!-- CONTROLE INTERNO -->
+            <!-- ===================================================== -->
+
+            <h2 class="titulo">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Controle Interno
+
+            </h2>
+
+            <div class="cards">
+
+                <div class="card card-fechamento"
+                     data-nome="Fechamento Caixas"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/13AQPxen3-KfM7mTGeQlGu9BFYPJbSfcu0aKYpX_bY_I/edit?gid=0#gid=0')">
+
+                    <i class="fa-solid fa-cash-register"></i>
+
+                    <h2>Fechamento Caixas</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-onboard-garagem"
+                     data-nome="Onboard Garagem"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1ozONSfSJoLymdypJ9KfLR4sV9PrbDbNcGxm4HmxevPU/edit?gid=0#gid=0')">
+
+                    <i class="fa-solid fa-warehouse"></i>
+
+                    <h2>Onboard Garagem</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-escala-interna"
+                     data-nome="Escala Interna"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1asoqYOXA6rm8L96w7565jnlkx98MEaXcELoU1GTS1Yw/edit?gid=1050657648#gid=1050657648')">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <h2>Escala Interna</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-email"
+                     data-nome="Email"
+                     onclick="abrir('https://mail.google.com/mail/u/0/?service=mail&flowName=GlifWebSignIn&flowEntry=AccountChooser&ec=asw-gmail-globalnav-signin#inbox')">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <h2>Email</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+                <div class="card card-sobras"
+                     data-nome="Sobras de Caixa"
+                     onclick="abrir('https://docs.google.com/spreadsheets/d/1EL0ZIP2-VHIRMJRaIuclH6xza25JWbZw-Q32LUu5KLU/edit?gid=0#gid=0')">
+
+                    <i class="fa-solid fa-sack-dollar"></i>
+
+                    <h2>Sobras de Caixa</h2>
+
+                    <span>Abrir sistema</span>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- ===================================================== -->
+        <!-- RODAPÉ -->
+        <!-- ===================================================== -->
+
+<footer>
+
+    <p>Portal Corporativo TCCC</p>
+
+    <span>
+        Desenvolvido com apoio do
+        <a href="https://chatgpt.com/" target="_blank">
+            ChatGPT
+        </a>
+        — OpenAI
+    </span>
+
+</footer>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
